@@ -1,0 +1,19 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1><%= @article.title %></h1>
+  <div>
+    <%= link_to edit_article_path(@article), class: "btn btn-warning me-1" do %>
+      <i class="fa-solid fa-pen"></i> Edit
+    <% end %>
+    <%= link_to article_path(@article), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-danger" do %>
+      <i class="fa-solid fa-trash"></i> Delete
+    <% end %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <%= simple_format @article.content %>
+  </div>
+</div>
+
+<%= link_to "← Back to all articles", articles_path, class: "btn btn-link mt-3" %>
